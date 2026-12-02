@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Orbitron', 'Chakra Petch', sans-serif;
+    --font-ui: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-ui);
+    background-color: #03071c;
+    overflow: hidden;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  [role="button"],
+  [role="switch"] {
+    touch-action: manipulation;
+  }
+}
+
+.font-clock {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-glass {
+  font-family: 'Plus Jakarta Sans', var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 80s Perspective Moving Synthwave Grid — Pinned flush up to the horizon line */
+@keyframes grid-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 36px;
+  }
+}
+
+.synth-grid-plane {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: 0;
+  height: 155%;
+  transform-origin: 50% 0%;
+  transform: perspective(340px) rotateX(72deg);
+  background-image:
+    linear-gradient(to right, var(--grid-line-color, rgba(217, 70, 239, 0.35)) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, var(--grid-line-color, rgba(217, 70, 239, 0.35)) 1.5px, transparent 1.5px);
+  background-size: 56px 36px;
+  animation: grid-scroll 1.65s linear infinite;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.68) 48%, rgba(0, 0, 0, 0.14) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.68) 48%, rgba(0, 0, 0, 0.14) 100%);
+  will-change: background-position;
+}
+
+.synth-grid-paused {
+  animation-play-state: paused !important;
+}
+
+/* 3D Split-Flap Mechanical Flip Clock Keyframes */
+@keyframes flip-top-fold {
+  0% {
+    transform: rotateX(0deg);
+    filter: brightness(1);
+  }
+  100% {
+    transform: rotateX(-90deg);
+    filter: brightness(0.45);
+  }
+}
+
+@keyframes flip-bottom-unfold {
+  0% {
+    transform: rotateX(90deg);
+    filter: brightness(0.5);
+  }
+  100% {
+    transform: rotateX(0deg);
+    filter: brightness(1);
+  }
+}
+
+.flip-top-anim {
+  transform-origin: center bottom;
+  animation: flip-top-fold 0.24s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+  backface-visibility: hidden;
+}
+
+.flip-bottom-anim {
+  transform-origin: center top;
+  animation: flip-bottom-unfold 0.26s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  backface-visibility: hidden;
+}
+
+/* Cyber Rain Fall */
+@keyframes rain-drop {
+  0% {
+    transform: translateY(-25vh);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(72vh);
+    opacity: 0;
+  }
+}
+
+.cyber-rain-streak {
+  animation: rain-drop linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Orbital Radar 15s smooth date spin */
+@keyframes radar-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-orbit-spin {
+  animation: radar-orbit-spin 15s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .synth-grid-plane,
+  .cyber-rain-streak,
+  .radar-orbit-spin {
+    animation: none !important;
+  }
+}
+
+/* Subtle 80s Retro CRT Scanlines & Tube Vignette */
+.crt-scanlines {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 1px,
+      rgba(0, 0, 0, 0.18) 1px,
+      rgba(0, 0, 0, 0.18) 2px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 48, 104, 0.02) 0px,
+      rgba(48, 255, 150, 0.02) 1px,
+      rgba(56, 152, 255, 0.02) 2px,
+      transparent 3px
+    );
+}
+
+.crt-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 60%,
+    rgba(2, 4, 16, 0.26) 100%
+  );
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.24);
+}
+
+/* Neon floor reflection mask */
+.reflection-surface {
+  transform: scaleY(-0.56) skewX(-5deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.12) 48%, transparent 88%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.12) 48%, transparent 88%);
+  filter: blur(2.2px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Custom slim scrollbar synced dynamically with active theme palette */
+.neon-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb-start, rgba(165, 180, 252, 0.45)) var(--scroll-track, rgba(10, 18, 56, 0.32));
+}
+.neon-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.neon-scroll::-webkit-scrollbar-track {
+  background: var(--scroll-track, rgba(10, 18, 56, 0.32));
+  border-radius: 9999px;
+}
+.neon-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--scroll-thumb-start, rgba(244, 114, 182, 0.55)),
+    var(--scroll-thumb-end, rgba(56, 189, 248, 0.55))
+  );
+  border-radius: 9999px;
+}
+.neon-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    var(--scroll-thumb-hover-start, rgba(244, 114, 182, 0.85)),
+    var(--scroll-thumb-hover-end, rgba(56, 189, 248, 0.85))
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "neon85-x55-portmaster",
+  "version": "1.0.0",
+  "private": true,
+  "main": "electron/main.cjs"
+}

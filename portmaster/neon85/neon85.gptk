@@ -1,0 +1,16 @@
+# Empty bindings: Chromium reads the Powkiddy X55 gamepad natively via Gamepad API.
+# gptokeyb stays active solely for the PortMaster SELECT+START emergency exit hotkey.
+back =
+start =
+up =
+down =
+left =
+right =
+a =
+b =
+x =
+y =
+l1 =
+l2 =
+r1 =
+r2 =

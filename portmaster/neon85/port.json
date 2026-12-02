@@ -1,0 +1,34 @@
+{
+  "version": 4,
+  "name": "neon85.zip",
+  "items": [
+    "NEON85.sh",
+    "neon85"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "NEON85 — X55 Synthwave Clock",
+    "porter": [
+      "NEON85"
+    ],
+    "desc": "Đồng hồ để bàn toàn màn hình phong cách 80s neon synthwave dành cho Powkiddy X55 (ROCKNIX / PortMaster). Hỗ trợ 10 mặt đồng hồ, 14 phông nền động kèm nhạc tổng hợp, Lịch Vạn Niên Âm-Dương, Thời tiết 5 ngày, Bấm giờ, Đếm lùi, Báo thức và Giờ quốc tế.",
+    "desc_md": null,
+    "inst": "Chép thư mục neon85 và file NEON85.sh vào /roms/ports/ (hoặc cài qua PortMaster). Mở bằng phím tay cầm X55: L1/R1 đổi chế độ, L2 đổi nền, R2 đổi màu, START mở menu, SELECT để thoát.",
+    "inst_md": null,
+    "genres": [
+      "other"
+    ],
+    "image": null,
+    "rtr": true,
+    "exp": false,
+    "runtime": [
+      "weston_pkg_0.2.squashfs"
+    ],
+    "store": [],
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

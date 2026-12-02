@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./NEON85.sh</path>
+    <name>NEON85 — X55 Synthwave Clock</name>
+    <desc>Đồng hồ để bàn 80s neon synthwave chuẩn 1280x720 cho Powkiddy X55. Tích hợp 10 mặt đồng hồ, 14 nền động kèm nhạc nền, Lịch Vạn Niên Âm-Dương, Thời tiết, Bấm giờ, Đếm lùi, Báo thức và Giờ quốc tế.</desc>
+    <developer>NEON85</developer>
+    <publisher>PortMaster</publisher>
+    <genre>Utility / Clock</genre>
+  </game>
+</gameList>
