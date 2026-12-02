@@ -1,0 +1,109 @@
+name: Build NEON85 PortMaster (X55 ROCKNIX)
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-portmaster:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies & verify TypeScript
+        run: |
+          npm install --legacy-peer-deps --no-audit --no-fund
+          npm run lint
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Download Electron ARM64 (linux-arm64)
+        env:
+          ELECTRON_VERSION: '31.7.7'
+        run: |
+          mkdir -p build-pm/neon85/electron
+          curl -fL --retry 5 --retry-delay 3 \
+            "https://github.com/electron/electron/releases/download/v${ELECTRON_VERSION}/electron-v${ELECTRON_VERSION}-linux-arm64.zip" \
+            -o electron-arm64.zip
+          unzip -q electron-arm64.zip -d build-pm/neon85/electron
+          rm -f electron-arm64.zip
+          # Keep only English & Vietnamese locale packs to trim zip size on SD card
+          if [ -d build-pm/neon85/electron/locales ]; then
+            find build-pm/neon85/electron/locales -type f ! -name 'en-US.pak' ! -name 'vi.pak' -delete
+          fi
+
+      - name: Set up QEMU for ARM64
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - name: Bundle & verify ARM64 runtime shared libraries
+        run: |
+          chmod +x scripts/collect-arm64-libs.sh
+          docker run --rm --platform linux/arm64 \
+            -v "${{ github.workspace }}:/work" \
+            -w /work \
+            debian:bookworm-slim \
+            bash /work/scripts/collect-arm64-libs.sh
+
+      - name: Assemble PortMaster package
+        run: |
+          mkdir -p build-pm/neon85/app/electron build-pm/neon85/audio build-pm/neon85/conf
+
+          # Launch script (ensure LF line endings & executable flag)
+          tr -d '\r' < portmaster/NEON85.sh > build-pm/NEON85.sh
+          chmod 0755 build-pm/NEON85.sh
+
+          # PortMaster metadata & gptk
+          cp portmaster/neon85/port.json build-pm/neon85/
+          cp portmaster/neon85/gameinfo.xml build-pm/neon85/
+          cp portmaster/neon85/README.md build-pm/neon85/
+          tr -d '\r' < portmaster/neon85/neon85.gptk > build-pm/neon85/neon85.gptk
+
+          # Electron host & web dist bundle
+          cp portmaster/neon85/app/package.json build-pm/neon85/app/
+          cp electron/main.cjs electron/preload.cjs build-pm/neon85/app/electron/
+          cp -r dist build-pm/neon85/app/dist
+
+          # Remove unused AI Studio reference screenshots from PortMaster dist to save space
+          rm -rf build-pm/neon85/app/dist/assets/aistudio
+
+          # Expose audio/ folder cleanly at top-level of port directory for easy customization
+          if [ -d public/audio ]; then
+            cp -r public/audio/. build-pm/neon85/audio/
+          fi
+          rm -rf build-pm/neon85/app/dist/audio
+
+          # Ensure permissions on Electron binary
+          chmod 0755 build-pm/neon85/electron/electron
+
+          # Package final PortMaster zip
+          (cd build-pm && zip -r -q ../NEON85-X55-PortMaster.zip NEON85.sh neon85)
+          ls -lh NEON85-X55-PortMaster.zip
+
+      - name: Upload PortMaster ZIP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEON85-X55-PortMaster
+          path: NEON85-X55-PortMaster.zip
+          retention-days: 30
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: NEON85-X55-PortMaster.zip
+          generate_release_notes: true
